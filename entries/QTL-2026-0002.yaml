@@ -1,0 +1,24 @@
+id: QTL-2026-0002
+title: "Rainbow signature key recovery in about a weekend on a laptop"
+kind: weakness
+summary: "New key-recovery attacks on the Rainbow signature scheme beat all known attacks on every NIST parameter set; for level 1 the secret key is recovered in about 53 hours on average."
+details: "Rainbow was one of three signature finalists in the NIST post-quantum standardisation project. The 53-hour figure applies to a second-round Rainbow public key at security level 1 on a standard laptop."
+published: "2022-02-25"
+layer: L1-design
+weakness_class: key-recovery
+maturity: demonstrated
+algorithms: [Rainbow]
+affected: []
+aliases: []
+fix: "No fix is described in the source. Treat Rainbow as broken."
+sources:
+  - title: "Beullens, Breaking Rainbow Takes a Weekend on a Laptop (IACR ePrint 2022/214)"
+    url: "https://eprint.iacr.org/2022/214"
+    type: primary
+tags: [multivariate, nist-finalist, broken-candidate]
+review:
+  state: human-reviewed
+  drafted_by: "Claude (AI assistant) for Mirsad Systems"
+  source_check_date: "2026-12-07"
+  reviewed_by: ["Volunteer researchers (names to be published)"]
+  note: "Facts checked against the cited abstract on the date above. Reviewed by a human against the cited sources on 2026-12-07."

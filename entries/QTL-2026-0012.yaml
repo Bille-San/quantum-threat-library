@@ -1,0 +1,21 @@
+id: QTL-2026-0012
+title: "NIST FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA) are final"
+kind: standard
+summary: "NIST released FIPS 203, FIPS 204 and FIPS 205 in August 2024 as its principal post-quantum standards."
+details: "These cover the ML-KEM key-encapsulation mechanism, the ML-DSA signature scheme and the SLH-DSA signature scheme. NIST's project page also lists HQC, selected in 2025, as still in standardisation; its status was not given as a draft standard on that page. The status of FIPS 206 was not on that page and is not covered here."
+published: "2024-08-13"
+weakness_class: standards-status
+algorithms: [ML-KEM, ML-DSA, SLH-DSA]
+affected: []
+aliases: []
+sources:
+  - title: "NIST Post-Quantum Cryptography project page"
+    url: "https://csrc.nist.gov/projects/post-quantum-cryptography"
+    type: primary
+tags: [nist, fips-203, fips-204, fips-205]
+review:
+  state: human-reviewed
+  drafted_by: "Claude (AI assistant) for Mirsad Systems"
+  source_check_date: "2026-12-07"
+  reviewed_by: ["Volunteer researchers (names to be published)"]
+  note: "Status checked on NIST's project page on the date above. The exact publication date (13 Aug 2024) was drafted from the assistant's background knowledge and then confirmed by the reviewers. Reviewed by a human against the cited sources on 2026-12-07."

@@ -1,0 +1,36 @@
+name: "QTL check"
+description: "Check dependency files against the Quantum Threat Library (known weaknesses in post-quantum cryptography)."
+inputs:
+  paths:
+    description: "Space-separated files or folders (requirements.txt, Cargo.lock, package-lock.json, go.mod, CycloneDX JSON)."
+    required: true
+  fail-on-match:
+    description: "Fail the job if anything matches."
+    required: false
+    default: "false"
+  data:
+    description: "Optional URL of the JSON feed. Defaults to the entries bundled with this action."
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install QTL
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Scan
+      shell: bash
+      env:
+        QTL_ACTION_PATH: ${{ github.action_path }}
+        QTL_PATHS: ${{ inputs.paths }}
+        QTL_FAIL: ${{ inputs.fail-on-match }}
+        QTL_FEED: ${{ inputs.data }}
+      run: |
+        data_arg="${QTL_FEED:-$QTL_ACTION_PATH/entries}"
+        fail_arg=""
+        if [ "$QTL_FAIL" = "true" ]; then fail_arg="--fail-on-match"; fi
+        # shellcheck disable=SC2086
+        qtl --data "$data_arg" scan $QTL_PATHS --format markdown $fail_arg | tee -a "$GITHUB_STEP_SUMMARY"

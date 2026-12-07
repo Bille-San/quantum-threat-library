@@ -1,0 +1,39 @@
+id: QTL-2026-0005
+title: "Kyber reference code leaks through a Clang-generated secret-dependent branch (clangover)"
+kind: weakness
+summary: "Before commit 9b8d306, the Kyber reference implementation compiled with Clang 18.x and some common optimisation options contains a secret-dependent branch that lets an attacker recover an ML-KEM-512 secret key in minutes."
+details: "The cause is that poly_frommsg in poly.c does not stop Clang from emitting a secret-dependent branch. The CVE record is assigned by MITRE."
+published: "2024-06-10"
+layer: L4-compiler
+weakness_class: compiler-induced-leak
+maturity: demonstrated
+algorithms: [Kyber, ML-KEM-512]
+affected:
+  - ecosystem: generic
+    package: pq-crystals/kyber
+    repo: "https://github.com/pq-crystals/kyber"
+    ranges: []
+    fix_commits: ["9b8d30698a3e7449aeb34e62339d4176f11e3c6c"]
+    note: "Tracked by commit, not by release version. Affects builds with Clang through 18.x."
+aliases: [CVE-2024-37880]
+severity:
+  cvss_v3_vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+  source: "CVE record, via OSV (no base score given)"
+fix: "Use the code at or after commit 9b8d306 or a library release that includes it, and review compiler and flags."
+sources:
+  - title: "OSV record CVE-2024-37880"
+    url: "https://osv.dev/vulnerability/CVE-2024-37880"
+    type: primary
+  - title: "NVD CVE-2024-37880"
+    url: "https://nvd.nist.gov/vuln/detail/CVE-2024-37880"
+    type: primary
+  - title: "PQShield write-up"
+    url: "https://pqshield.com/pqshield-plugs-timing-leaks-in-kyber-ml-kem-to-improve-pqc-implementation-maturity/"
+    type: secondary
+tags: [clang, compiler, kyber, ml-kem]
+review:
+  state: human-reviewed
+  drafted_by: "Claude (AI assistant) for Mirsad Systems"
+  source_check_date: "2026-12-07"
+  reviewed_by: ["Volunteer researchers (names to be published)"]
+  note: "Checked against the OSV record on the date above. Reviewed by a human against the cited sources on 2026-12-07."

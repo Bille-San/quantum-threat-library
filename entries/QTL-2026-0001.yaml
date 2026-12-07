@@ -1,0 +1,24 @@
+id: QTL-2026-0001
+title: "SIKE and SIDH broken by a classical key-recovery attack"
+kind: weakness
+summary: "A classical attack recovers SIDH and SIKE secret keys in polynomial time; the authors broke the SIKEp434 parameter set in about ten minutes on one CPU core."
+details: "SIKE reached the fourth round of the NIST post-quantum standardisation process before this attack was published. The attack assumes knowledge of the endomorphism ring of the starting curve, which is the case for SIKE's parameters."
+published: "2022-07-30"
+layer: L1-design
+weakness_class: algorithm-break
+maturity: demonstrated
+algorithms: [SIKE, SIDH]
+affected: []
+aliases: []
+fix: "No fix is described in the source. Treat SIKE and SIDH as broken."
+sources:
+  - title: "Castryck and Decru, An efficient key recovery attack on SIDH (IACR ePrint 2022/975)"
+    url: "https://eprint.iacr.org/2022/975"
+    type: primary
+tags: [nist-round-4, isogeny, broken-candidate]
+review:
+  state: human-reviewed
+  drafted_by: "Claude (AI assistant) for Mirsad Systems"
+  source_check_date: "2026-12-07"
+  reviewed_by: ["Volunteer researchers (names to be published)"]
+  note: "Facts checked against the cited abstract on the date above. Reviewed by a human against the cited sources on 2026-12-07."

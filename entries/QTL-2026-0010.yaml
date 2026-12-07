@@ -1,0 +1,38 @@
+id: QTL-2026-0010
+title: "wolfSSL AVX2 ML-KEM-1024 decapsulation skips implicit rejection, enabling key recovery"
+kind: weakness
+summary: "wolfSSL's AVX2 ML-KEM-1024 code compares only part of the ciphertext during decapsulation, so altered ciphertexts can skip implicit rejection and a chosen-ciphertext attack can recover the static private key."
+details: "The record describes a deterministic logic error, not a timing leak. A proof of concept reportedly recovered a full private key with about 98% success using roughly 350 chosen ciphertexts. The OSV record lists affected versions from 5.7.0 through 5.9.1 and a fix in 5.9.2, and also lists v5.2.1 among affected versions, which does not fit that range; check wolfSSL's own page."
+published: "2026-06-25"
+layer: L3-implementation
+weakness_class: correctness-bug
+maturity: demonstrated
+algorithms: [ML-KEM-1024]
+affected:
+  - ecosystem: generic
+    package: wolfssl
+    repo: "https://github.com/wolfssl/wolfssl"
+    ranges:
+      - introduced: "5.7.0"
+        fixed: "5.9.2"
+    fix_commits: ["ac01707f552c611fbd135cc723b2682b3e7f80f2"]
+    note: "Affects the AVX2 code path. Range taken from the OSV record."
+aliases: [CVE-2026-10097]
+fix: "Upgrade wolfSSL to 5.9.2 or later."
+sources:
+  - title: "OSV record CVE-2026-10097"
+    url: "https://osv.dev/vulnerability/CVE-2026-10097"
+    type: primary
+  - title: "wolfSSL security vulnerabilities page"
+    url: "https://www.wolfssl.com/docs/security-vulnerabilities/"
+    type: primary
+  - title: "Fix pull request wolfSSL #10430"
+    url: "https://github.com/wolfSSL/wolfssl/pull/10430"
+    type: primary
+tags: [wolfssl, ml-kem, implicit-rejection, avx2]
+review:
+  state: human-reviewed
+  drafted_by: "Claude (AI assistant) for Mirsad Systems"
+  source_check_date: "2026-12-07"
+  reviewed_by: ["Volunteer researchers (names to be published)"]
+  note: "Checked against the OSV record on the date above; the wolfSSL page itself was not re-read. Reviewed by a human against the cited sources on 2026-12-07."

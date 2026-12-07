@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/quantum-threat-library/schema/entry.schema.json",
+  "title": "Quantum Threat Library entry",
+  "description": "One record in the Quantum Threat Library (QTL). IDs carry no meaning. Schema version 0.1 (draft).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "kind", "summary", "published", "sources", "review"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^QTL-[0-9]{4}-[0-9]{4}$"},
+    "title": {"type": "string", "minLength": 5, "maxLength": 160},
+    "kind": {"enum": ["weakness", "standard", "deadline", "timeline"]},
+    "summary": {"type": "string", "minLength": 20, "maxLength": 600},
+    "details": {"type": "string"},
+    "published": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "Date the primary source was published."},
+    "layer": {
+      "enum": ["L1-design", "L2-specification", "L3-implementation", "L4-compiler", "L5-hardware", "L6-protocol", "L7-operations", "L8-quantum-attack"]
+    },
+    "weakness_class": {
+      "enum": ["algorithm-break", "key-recovery", "timing-leak", "compiler-induced-leak", "correctness-bug", "design-flaw", "unmaintained", "standards-status", "deadline"]
+    },
+    "maturity": {
+      "enum": ["theoretical", "feasible", "demonstrated", "realized"],
+      "description": "theoretical: argued only. feasible: shown on paper or by estimates. demonstrated: working proof of concept published. realized: exploited in real systems."
+    },
+    "algorithms": {"type": "array", "items": {"type": "string"}},
+    "affected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "package"],
+        "properties": {
+          "ecosystem": {"type": "string", "description": "crates.io, PyPI, npm, Go, Maven, NuGet, RubyGems, or generic (C/C++ libraries matched by name)."},
+          "package": {"type": "string"},
+          "repo": {"type": "string"},
+          "all_versions": {"type": "boolean"},
+          "ranges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "introduced": {"type": "string"},
+                "fixed": {"type": "string"},
+                "last_affected": {"type": "string"}
+              }
+            }
+          },
+          "fix_commits": {"type": "array", "items": {"type": "string", "pattern": "^[0-9a-f]{40}$"}},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "severity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cvss_v3_vector": {"type": "string"},
+        "cwe": {"type": "string"},
+        "source": {"type": "string"}
+      }
+    },
+    "fix": {"type": "string"},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url", "type"],
+        "properties": {
+          "title": {"type": "string"},
+          "url": {"type": "string", "pattern": "^https://"},
+          "type": {"enum": ["primary", "secondary"]}
+        }
+      }
+    },
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "drafted_by", "source_check_date", "reviewed_by"],
+      "properties": {
+        "state": {"enum": ["ai-drafted-pending-human-review", "human-reviewed", "second-reviewer-checked"]},
+        "drafted_by": {"type": "string"},
+        "source_check_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "reviewed_by": {"type": "array", "items": {"type": "string"}},
+        "note": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "weakness"}}, "required": ["kind"]},
+      "then": {"required": ["layer", "weakness_class"]}
+    }
+  ]
+}

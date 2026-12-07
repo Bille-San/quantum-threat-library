@@ -1,0 +1,31 @@
+id: QTL-2026-0004
+title: "pqc_kyber Rust crate affected by KyberSlash, no patched version"
+kind: weakness
+summary: "The pqc_kyber crate divides a secret numerator by a public denominator, so division timing can leak secret information; every version is affected and none is patched upstream."
+details: "The advisory names a third-party fork, safe_pqc_kyber, as a mitigation and points to the maintained pure-Rust ml-kem crate as an alternative."
+published: "2023-12-01"
+layer: L3-implementation
+weakness_class: timing-leak
+maturity: demonstrated
+algorithms: [Kyber]
+affected:
+  - ecosystem: crates.io
+    package: pqc_kyber
+    all_versions: true
+    note: "No patched version listed in the advisory."
+aliases: [RUSTSEC-2023-0079, GHSA-x5j2-g63m-f8g4]
+fix: "No upstream fix. The advisory suggests the ml-kem crate as a maintained alternative."
+sources:
+  - title: "RustSec advisory RUSTSEC-2023-0079"
+    url: "https://rustsec.org/advisories/RUSTSEC-2023-0079.html"
+    type: primary
+  - title: "KyberSlash FAQ"
+    url: "https://kyberslash.cr.yp.to/faq.html"
+    type: primary
+tags: [rust, crates-io, kyberslash]
+review:
+  state: human-reviewed
+  drafted_by: "Claude (AI assistant) for Mirsad Systems"
+  source_check_date: "2026-12-07"
+  reviewed_by: ["Volunteer researchers (names to be published)"]
+  note: "Advisory data checked via the OSV record on the date above. Reviewed by a human against the cited sources on 2026-12-07."

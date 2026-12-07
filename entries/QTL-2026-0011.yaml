@@ -1,0 +1,30 @@
+id: QTL-2026-0011
+title: "pqcrypto-mlkem Rust crate unmaintained because upstream PQClean is being archived"
+kind: weakness
+summary: "The pqcrypto-mlkem crate wraps C code from PQClean, which is expected to be archived in or after July 2026, so the crate will receive no security patches or bug fixes."
+details: "This is an informational 'unmaintained' advisory with no CVSS score. The crate provides Rust bindings to ML-KEM (FIPS 203). The advisory recommends migrating to the ml-kem crate, a pure-Rust implementation."
+published: "2026-06-04"
+layer: L7-operations
+weakness_class: unmaintained
+algorithms: [ML-KEM]
+affected:
+  - ecosystem: crates.io
+    package: pqcrypto-mlkem
+    all_versions: true
+    note: "No fixed version; advisory is informational."
+aliases: [RUSTSEC-2026-0161]
+fix: "Migrate to the ml-kem crate, as recommended by the advisory."
+sources:
+  - title: "RustSec advisory RUSTSEC-2026-0161"
+    url: "https://rustsec.org/advisories/RUSTSEC-2026-0161.html"
+    type: primary
+  - title: "PQClean archival issue #604"
+    url: "https://github.com/PQClean/PQClean/issues/604"
+    type: primary
+tags: [rust, crates-io, pqclean, unmaintained]
+review:
+  state: human-reviewed
+  drafted_by: "Claude (AI assistant) for Mirsad Systems"
+  source_check_date: "2026-12-07"
+  reviewed_by: ["Volunteer researchers (names to be published)"]
+  note: "Checked against the OSV record on the date above. Other pqcrypto-* crates may be affected but were not checked. Reviewed by a human against the cited sources on 2026-12-07."

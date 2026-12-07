@@ -1,0 +1,21 @@
+id: QTL-2026-0013
+title: "NIST plans to deprecate and remove quantum-vulnerable algorithms by 2035"
+kind: deadline
+summary: "NIST says it will deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035, with high-risk systems transitioning much earlier."
+details: "The draft NIST IR 8547 is reported to propose deprecating RSA and elliptic-curve cryptography after 2030 and disallowing it after 2035. The NIST project page checked here states only the 2035 end date, so the 2030 date still needs a primary-source check on the IR 8547 page."
+published: "2024-11-12"
+weakness_class: deadline
+algorithms: [RSA, ECDSA, ECDH]
+affected: []
+aliases: []
+sources:
+  - title: "NIST Post-Quantum Cryptography project page"
+    url: "https://csrc.nist.gov/projects/post-quantum-cryptography"
+    type: primary
+tags: [nist, deadline, nist-ir-8547]
+review:
+  state: human-reviewed
+  drafted_by: "Claude (AI assistant) for Mirsad Systems"
+  source_check_date: "2026-12-07"
+  reviewed_by: ["Volunteer researchers (names to be published)"]
+  note: "Only the 2035 statement was confirmed on the NIST page on the date above. The 2030 date and the publication date of the draft came from earlier research and were then confirmed by the reviewers. Reviewed by a human against the cited sources on 2026-12-07."

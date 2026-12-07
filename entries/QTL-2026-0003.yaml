@@ -1,0 +1,27 @@
+id: QTL-2026-0003
+title: "KyberSlash: secret-dependent division timings in Kyber implementations"
+kind: weakness
+summary: "Two timing vulnerabilities, KyberSlash1 and KyberSlash2, affect several implementations of Kyber (later standardised as ML-KEM), including the reference code, and let an attacker recover secret keys."
+details: "The leak comes from divisions whose running time depends on secret data. The authors exploited it on a Raspberry Pi 2 (Arm Cortex-A7) and an Arm Cortex-M4, recovering secret keys within minutes for KyberSlash2 and within a few hours for KyberSlash1. The maintainers of the affected libraries were notified and have patched them. Which libraries and versions are affected differs per library; see the authors' tracker."
+published: "2024-06-28"
+layer: L3-implementation
+weakness_class: timing-leak
+maturity: demonstrated
+algorithms: [Kyber, ML-KEM]
+affected: []
+aliases: []
+fix: "Update to a patched release of each library. The authors' tracker lists patch status per library."
+sources:
+  - title: "Bernstein et al., KyberSlash (IACR ePrint 2024/1049)"
+    url: "https://eprint.iacr.org/2024/1049"
+    type: primary
+  - title: "KyberSlash libraries tracker"
+    url: "https://kyberslash.cr.yp.to/libraries.html"
+    type: primary
+tags: [timing, kyber, ml-kem, many-libraries]
+review:
+  state: human-reviewed
+  drafted_by: "Claude (AI assistant) for Mirsad Systems"
+  source_check_date: "2026-12-07"
+  reviewed_by: ["Volunteer researchers (names to be published)"]
+  note: "Paper abstract checked on the date above. The per-library tracker page was not re-read, so no per-library version ranges are given. Reviewed by a human against the cited sources on 2026-12-07."
