@@ -2,7 +2,7 @@
 
 A free, open catalogue of **known weaknesses in post-quantum cryptography**, with a small scanner that checks your dependencies against it.
 
-> **Status: draft v0.1.** 13 entries. Every entry cites a primary source and was checked against it, The entries were **drafted with an AI assistant and then reviewed by human researchers** against the primary sources. A second review is still to come. Each entry shows its state in `review.state`. QTL is **not a certification**. "No match" does not mean "secure".
+> **Status: draft v0.1.** 13 entries. Every entry cites a primary source and was checked against it and **reviewed by human researchers**. A second review is still to come. Each entry shows its state in `review.state`. QTL is **not a certification**. "No match" does not mean "secure".
 
 Built and maintained by [Mirsad Systems](https://mirsadsystems.com). Contributions and corrections are welcome.
 

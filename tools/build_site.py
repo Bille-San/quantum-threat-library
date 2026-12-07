@@ -129,7 +129,7 @@ def page(title, body, depth=0, description=""):
 <a class="brand" href="{pre}index.html">Quantum Threat <span>Library</span></a>
 <nav><a href="{pre}index.html">Entries</a><a href="{pre}use.html">Use it</a><a href="{pre}about.html">About</a>{repo_link}</nav>
 </div></header>
-<div class="banner"><div class="wrap"><strong>Draft v{esc(__version__)}.</strong> Entries were drafted with an AI assistant, then checked against their cited sources by human reviewers. A second review is still to come. Not a certification.</div></div>
+<div class="banner"><div class="wrap"><strong>Draft v{esc(__version__)}.</strong> Entries are checked against their cited sources and reviewed by human researchers. A second review is still to come. Not a certification.</div></div>
 <main class="wrap">
 {body}
 </main>
@@ -221,7 +221,7 @@ def entry_page(e):
     parts.append(f"<h2>Sources</h2><ul>{src}</ul>")
     r = e["review"]
     parts.append(f'<div class="notice"><strong>Review status: {esc(REVIEW_LABEL[r["state"]])}.</strong> '
-                 f'Drafted by {esc(r["drafted_by"])}; facts checked against the sources on {esc(r["source_check_date"])}. '
+                 f'Facts checked against the sources on {esc(r["source_check_date"])}. '
                  f'{esc(r.get("note", ""))} Found a mistake? Please tell us.</div>')
     links = [f'<a href="../api/v1/entries/{esc(e["id"])}.json">JSON</a>']
     if e.get("affected"):
@@ -241,7 +241,7 @@ def about_page():
 <h2>What it is not</h2>
 <p>It is not a certification and not a complete list. A scan result of "no match" means no known weakness in this scope as of that date. It does not mean a system is secure. It does not replace the CVE, OSV or vendor advisories it links to.</p>
 <h2>How it is checked</h2>
-<p>Every entry needs at least one primary source. For v{esc(__version__)}, the first entries were drafted with an AI assistant and each fact was checked against its cited source. Each entry carries a review label. Entries show "Human reviewed" once a person has read the primary source, and a second reviewer is added later. We would rather show the status than hide it. Read the AI policy in {repo}.</p>
+<p>Every entry needs at least one primary source. For v{esc(__version__)}, each fact was checked against its cited source, and AI tools helped with drafting, as described in our AI policy in {repo}. Each entry carries a review label. Entries show "Human reviewed" once a person has read the primary source, and a second reviewer is added later.</p>
 <h2>Who runs it</h2>
 <p>Quantum Threat Library is built and maintained by <a href="{MIRSAD_URL}">Mirsad Systems</a>, a post-quantum readiness advisory in Pakistan. The library is open and free. Mirsad earns its living from advisory work, not from selling entries. We want researchers, students and vendors to contribute and to correct us.</p>
 <h2>Licences</h2>
